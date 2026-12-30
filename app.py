@@ -1,41 +1,39 @@
 
-import streamlit as st
+print("======================")
+print("     SMARTWRITE AI")
+print("======================")
 
-st.set_page_config(page_title="SmartWrite AI", page_icon="✍️")
+print("1. Text Summarizer")
+print("2. Grammar Checker")
 
-st.title("✍️ SMARTWRITE AI")
-st.write("Welcome to SmartWrite AI!")
+choice = input("Choose option: ")
 
-choice = st.selectbox(
-    "Choose option:",
-    ["Text Summarizer", "Grammar Checker"]
-)
+text = input("Enter your text: ")
 
-text = st.text_area("Enter your text:")
+if choice == "1":
 
-if st.button("Submit"):
+    words = text.split()
+    summary = " ".join(words[:10])
 
-    if text.strip() == "":
-        st.warning("Please enter your text.")
+    print("\nYour Summary:")
+    print(summary)
 
-    elif choice == "Text Summarizer":
+elif choice == "2":
 
-        words = text.split()
-        summary = " ".join(words[:10])
+    if text.lower() == "i is happy":
+        corrected = "I am happy"
 
-        st.subheader("Your Summary:")
-        st.success(summary)
+    elif text.lower() == "he go to school":
+        corrected = "He goes to school"
 
-    elif choice == "Grammar Checker":
+    elif text.lower() == "she are good":
+        corrected = "She is good"
 
-        corrections = {
-            "i is happy": "I am happy",
-            "he go to school": "He goes to school",
-            "she are good": "She is good"
-        }
+    else:
+        corrected = text
 
-        corrected = corrections.get(text.lower(), text)
+    print("\nCorrected Sentence:")
+    print(corrected)
 
-        st.subheader("Corrected Sentence:")
-        st.success(corrected)
-
+else:
+    print("Invalid option")
